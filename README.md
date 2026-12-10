@@ -219,71 +219,19 @@ python Test/Test_learn_cmyw_to_rgb_real.py \
     --save_image_dir ./results
 ```
 
-### Key Parameters
 
-| Parameter | Description |
-|---|---|
-| `--root` | Dataset root directory |
-| `--snapshot` | Model checkpoint saving directory |
-| `--save_image_dir` | Reconstructed image saving directory |
-| `--test_epoch` | Checkpoint file name for validation/testing |
-| `--continue_epoch` | Checkpoint starting point for resuming training |
-| `--resume` | Whether to resume training from checkpoint |
-| `--block_size` | Image crop size for training (e.g., 128×128) |
-| `--cfa_size` | CFA pattern size (e.g., 4 for 4×4) |
-| `--max_epochs` | Total training epochs |
-| `--batch_size` | Batch size |
-| `--mlr` | Decoder network learning rate |
-| `--slr` | Encoder (CFA) learning rate |
-| `--w_zhi` | CFA weight initialization value |
-| `--alpha` | Temperature coefficient for Gumbel-Softmax |
-| `--tau_g` | Noise term temperature coefficient |
-| `--bool_noise` | Whether to add noise during training |
-| `--noise_std` | Noise standard deviation level |
-| `--loss` | Loss function selection (L2 or &Delta;E) |
-| `--decoder` | Decoder network selection (JDENet) |
 
 ## Evaluation Metrics
 
-We use three full-reference metrics for quantitative evaluation:
+We use four full-reference metrics for quantitative evaluation:
 
 - **PSNR** (Peak Signal-to-Noise Ratio) — measures global quality attributes such as brightness and contrast
 - **SSIM** (Structural Similarity Index) — evaluates similarity by jointly considering luminance, contrast, and structural information
 - **LPIPS** (Learned Perceptual Image Patch Similarity) — captures subtle perceptual differences aligned with human visual perception
+- **ΔE** (Delta E, CIE76 color difference) — measures color fidelity by computing the Euclidean color difference between the enhanced image and the ground truth in the CIE Lab color space
 
 The test scripts (`Test/Test_learn_cmyw_to_rgb.py` and `Test/Test_learn_cmyw_to_rgb_real.py`) automatically compute and print the mean PSNR/SSIM/LPIPS over the test set (based on the `piq` and `lpips` packages). Standalone PSNR/SSIM helper functions are also provided in `psnr_ssim/PSNR_SSIM.py`:
 
-```python
-from psnr_ssim.PSNR_SSIM import calc_psnr, calc_ssim
-psnr_score = calc_psnr(gt_path, pred_path)
-ssim_score = calc_ssim(gt_path, pred_path)
-```
+The test scripts (`Test/Test_learn_cmyw_to_rgb.py` and `Test/Test_learn_cmyw_to_rgb_real.py`) automatically compute and print the mean PSNR/SSIM/LPIPS over the test set (based on the `piq` and `lpips` packages); ΔE is computed in the training scripts via `compute_delta_e`. Standalone PSNR/SSIM helper functions are also provided in `psnr_ssim/PSNR_SSIM.py`:
 
-## Citation
 
-If you find this work useful for your research, please consider citing our paper:
-
-```bibtex
-@article{jiang2026complementary,
-  title={Complementary CFA and JDENet: Co-Design of CMYW CFA and Joint Demosaicking-Enhancement Network for Low-Light Imaging},
-  author={Jiang, Yunfeng and Huang, Fuyu and Li, Ruiqiang and Liu, Limin and Li, Zhaorui and Zheng, Chaowen and Tian, Kuo and Wang, Dan and Wu, Dongsheng},
-  journal={Knowledge-Based Systems},
-  year={2026},
-  note={Under review}
-}
-```
-
-Dataset citation:
-
-```bibtex
-@dataset{jiang2026cmyw,
-  title={Real CMYW Low-Light Image Enhancement Dataset},
-  author={Jiang, Yunfeng and Wu, Dongsheng and others},
-  year={2026},
-  note={Available at: https://pan.baidu.com/s/1M17r9g9meAIPgnSPSp-kMg?pwd=1111, Extraction code: 1111}
-}
-```
-
-## Contact
-
-If you have any questions, please feel free to contact us via Paper_Research_opt@163.com.
