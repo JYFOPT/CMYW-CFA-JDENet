@@ -4,9 +4,8 @@ Official PyTorch implementation of the paper:
 
 **"Complementary CFA and JDENet: Co-Design of CMYW CFA and Joint Demosaicking-Enhancement Network for Low-Light Imaging"**
 
-Yunfeng Jiang, Fuyu Huang, Ruiqiang Li, Limin Liu, Zhaorui Li, Chaowen Zheng, Kuo Tian, Dan Wang, Dongsheng Wu* (*Corresponding author)
+Yunfeng Jiang, Fuyu Huang, Ruiqiang Li, Limin Liu, Zhaorui Li, Chaowen Zheng, Kuo Tian, Dan Wang, Dongsheng Wu*
 
-*Knowledge-Based Systems, 2026 (Under review)*
 
 ---
 
@@ -14,7 +13,7 @@ Yunfeng Jiang, Fuyu Huang, Ruiqiang Li, Limin Liu, Zhaorui Li, Chaowen Zheng, Ku
 
 Low-light color imaging demands higher-sensitivity sensors. The traditional Bayer color filter array (CFA) suffers from low light intake, and existing hand-crafted CFAs are designed separately from demosaicking and enhancement, disrupting the coupling between sampling and reconstruction and hindering end-to-end optimization. To address this, we propose a co-design framework that, for the first time, jointly optimizes the configuration of a complementary **CMYW (cyan, magenta, yellow, white) CFA** and the parameters of a **Joint Demosaicking-Enhancement Network (JDENet)**.
 
-**CFA patterns.** The three compared CFA patterns are illustrated in Fig. 1 of the paper: the conventional Bayer RGGB CFA, the Kodak RGBW CFA, and the complementary CMYW CFA, in which the C, M, and Y filters each transmit two color bands and the W filter is a clear window.
+
 
 We replace the RGGB pattern with CMYW to improve light efficiency and adopt an improved Gumbel-Softmax function to achieve differentiable channel selection. JDENet decouples processing into a high-sensitivity W detail branch and a spectrally guided CMY color branch, with spatial and channel attention mechanisms. The backbone uses SCERes2B within a U-Net architecture. In the deepest feature extraction stage, a Global and Local Multi-information Fusion Block (GLMIFB) integrates Transformer-based spatial and channel self-attention for global context and channel dependencies, along with a ConvNeXt-based local detail enhancement branch. Training employs L<sub>2</sub> and &Delta;E color loss for balanced reconstruction of detail and color.
 
@@ -131,28 +130,6 @@ We release the first publicly available real CMYW low-light image enhancement da
 
 **Dataset Download:** [Baidu Netdisk](https://pan.baidu.com/s/1M17r9g9meAIPgnSPSp-kMg?pwd=1111) (Extraction code: `1111`)
 
-## Repository Structure
-
-```
-CMYW-CFA-JDENet/
-├── train/
-│   ├── train_learn_cmyw_to_rgb.py        # Training on synthetic CMYW data
-│   └── train_learn_cmyw_to_rgb_real.py   # Training on real CMYW dataset
-├── Test/
-│   ├── Test_learn_cmyw_to_rgb.py         # Testing on synthetic CMYW data
-│   └── Test_learn_cmyw_to_rgb_real.py    # Testing on real CMYW dataset
-├── data/          # Dataset directory
-├── nets/          # Network definitions (JDENet, SCERes2B, GLMIFB, and baselines)
-├── utils/         # Utility functions (config, logger, loss, metrics, optimizer, scheduler)
-├── shutters/      # CFA pattern (shutter) definitions
-├── Proxy/         # Proxy (interpolation) functions for CFA sampling
-├── Soft_max/      # Improved Gumbel-Softmax implementation
-├── place2/        # Dataset loading / preprocessing scripts
-├── psnr_ssim/     # PSNR/SSIM evaluation helpers
-├── src/           # Additional source files (data IO, models)
-├── snapshots/     # Model checkpoint saving directory
-├── docs/figures/  # Figures used in this README
-└── README.md      # This file
 ```
 
 ## Code Running Guide
@@ -190,8 +167,8 @@ We use the SIED dataset for synthetic experiments.
 
 ```
 data/real_cmyw/
-├── train/          # 936 pairs
-└── test/           # 80 pairs
+├── train/          # 234 pairs
+└── test/           # 20 pairs
 ```
 
 ### Training
